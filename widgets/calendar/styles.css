@@ -1,0 +1,235 @@
+/* widgets/calendar/styles.css — calendar widget styles
+   All rules prefixed with cal- per project convention.
+   Imported into styles/styles.css at the bottom.
+*/
+
+/* ── tab strip ──────────────────────────────────────────────────────────── */
+.cal-tabs {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.cal-tab-strip {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cal-tab-strip::-webkit-scrollbar { display: none; }
+
+.cal-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 120ms, border-color 120ms, background 120ms;
+  flex-shrink: 0;
+}
+.cal-tab:hover { color: var(--ink-2); border-color: var(--border); background: var(--bg-2); }
+.cal-tab-active {
+  color: var(--ink);
+  border-color: var(--border-hi);
+  background: var(--panel-hi);
+}
+.cal-tab-add {
+  font-size: 13px;
+  line-height: 1;
+  padding: 2px 7px;
+  color: var(--dim-2);
+}
+.cal-tab-add:hover { color: var(--accent); border-color: var(--accent); }
+.cal-tab-add:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── tab body ───────────────────────────────────────────────────────────── */
+.cal-tab-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding-top: 8px;
+  gap: 8px;
+  overflow-y: auto;
+}
+.cal-tab-body::-webkit-scrollbar { width: 3px; }
+.cal-tab-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ── calendar visibility chips ──────────────────────────────────────────── */
+.cal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex-shrink: 0;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.cal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: opacity 120ms, border-color 120ms, color 120ms;
+  max-width: 120px;
+}
+.cal-chip:hover { border-color: var(--border-hi); color: var(--ink); }
+.cal-chip-hidden { opacity: 0.4; }
+.cal-chip-hidden:hover { opacity: 0.7; }
+
+.cal-chip-swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cal-chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 88px;
+}
+
+/* ── agenda ─────────────────────────────────────────────────────────────── */
+.cal-agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cal-day-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* cal-day, cal-list, cal-row, cal-time, cal-bar, cal-label already exist in
+   styles/styles.css from the stub. This file extends with new rules only. */
+
+/* ── loading / status messages ──────────────────────────────────────────── */
+.cal-loading {
+  padding: 8px 0;
+  font-size: 10px;
+}
+
+.cal-empty-msg {
+  padding: 8px 0;
+  font-size: 10.5px;
+}
+
+.cal-error {
+  color: var(--danger);
+  font-size: 10px;
+  padding: 4px 0;
+  word-break: break-word;
+}
+
+/* ── disconnect footer ──────────────────────────────────────────────────── */
+.cal-tab-footer {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  flex-shrink: 0;
+}
+
+/* ── settings panel ─────────────────────────────────────────────────────── */
+.cal-settings-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border);
+  flex-shrink: 0;
+}
+
+.cal-settings-done {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: color 120ms, border-color 120ms;
+}
+.cal-settings-done:hover { color: var(--accent); border-color: var(--accent); }
+
+.cal-settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cal-settings-label {
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+}
+
+.cal-settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cal-settings-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 120ms, border-color 120ms, color 120ms;
+}
+.cal-settings-row:hover { background: var(--bg-2); border-color: var(--border); color: var(--ink); }
+.cal-settings-row-off { color: var(--dim); }
+.cal-settings-row-off .cal-chip-swatch { opacity: 0.35; }
+
+.cal-settings-check {
+  width: 10px;
+  font-size: 10px;
+  text-align: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.cal-settings-row-off .cal-settings-check { color: var(--dim-2); }
+
+.cal-settings-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.cal-settings-danger {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}

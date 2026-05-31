@@ -1,0 +1,21 @@
+# Claude
+CLAUDE.md
+_Claude/
+.claude/
+
+# Obsidian
+.obsidian/
+.trash/
+
+# Human scratch
+_scratch/
+
+# Local server state — config blob will hold personal data once Phase 1+ widgets persist
+server/data/
+
+# Secrets — never tracked. If a .env file is ever introduced (we currently use
+# OS-level User env vars instead), it must not leave this machine.
+.env
+.env.*
+*.secret
+secrets/

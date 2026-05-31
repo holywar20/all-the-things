@@ -1,0 +1,14 @@
+{
+  "name": "all-the-things",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal productivity dashboard — Vue 3 widget grid with per-widget API persistence.",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
